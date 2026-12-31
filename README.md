@@ -1,6 +1,6 @@
 # Adivina el OEE
 
-Quiz de fábrica para el navegador: doce preguntas por turno sobre líneas de producción, cuellos de botella y OEE. Te dan los datos, tú dices dónde se atasca la línea, cuánto OEE tiene o qué arreglarías primero. Al responder sale la cuenta hecha, que es donde se aprende.
+Quiz de fábrica para el navegador: encuentra el cuello de botella, pon la aguja del OEE a ojo y decide qué arreglar primero. Al responder, la línea se pone en marcha y se ve el atasco, con la cuenta hecha al lado.
 
 ![Portada](capturas/portada.png)
 
@@ -10,69 +10,67 @@ También funciona sin servidor: descarga el repositorio y abre `index.html`.
 
 ## De qué va
 
-Cada ronda es una planta pequeña con sus números: estaciones, máquinas, tiempos por pieza, paradas, piezas hechas y rechazos. Cuatro opciones, una sola buena, y al elegir aparece la explicación con la operación hecha: `1 × 60 ÷ 4,5 = 13,3 piezas/h → es el cuello`.
+Seis personajes de una fábrica (la encargada, mantenimiento, calidad, dirección, el comercial y la formadora) te traen problemas con sus números. Tú respondes y el juego te enseña la cuenta. Si fallas, te dice qué error has cometido: «has sumado las estaciones», «te has dejado los rechazos».
 
-Hay ocho tipos de pregunta:
+| Una ronda | El atasco, al responder | La aguja |
+|---|---|---|
+| ![Ronda](capturas/ronda.png) | ![Atasco](capturas/atasco.png) | ![Aguja](capturas/aguja.png) |
 
-| Tipo | Qué te pide |
+![En ordenador](capturas/ordenador.png)
+
+### Modos
+
+- **Turno**: doce preguntas de fácil a difícil. Cada cuatro, una de poner la aguja.
+- **Parte del día**: seis preguntas, las mismas para todo el mundo en esa fecha. El resultado se puede compartir sin destripar las respuestas.
+- **Sin parar**: hasta la tercera avería, cada vez más difícil.
+- **Entrenar un tema**: ocho preguntas de cuellos, OEE, plazos o decisiones.
+
+Al acabar, el juego calcula **tu propio OEE**: las pistas cuentan como paradas (disponibilidad), el tiempo de respuesta como ritmo (rendimiento) y los aciertos como calidad. Primero te pide que lo adivines.
+
+Hay además una chuleta con las fórmulas, una mesa de pruebas para mover los números de un turno y ver la cascada de pérdidas, doce medallas y un carnet con seis niveles.
+
+### Quince tipos de pregunta
+
+| Tema | Tipos |
 |---|---|
-| Cuello | Dónde está el cuello de botella de la línea |
-| Cuello con paradas | Lo mismo, pero contando averías: el papel y el taller no señalan a la misma estación |
-| Capacidad | Cuánto puede salir como mucho (y por qué no es la suma de las estaciones) |
-| OEE | Calcular el OEE del turno a partir del parte |
-| Factor | Qué factor del OEE se lleva la peor parte |
-| Mejora | Qué arreglarías primero |
-| Mito | Afirmaciones que suenan bien y no lo son |
-| Little | Plazo y lotes dentro con L = λ × W |
-
-## Qué hay dentro
-
-- **25 escenarios** en tres dificultades, cuatro de cada una por turno.
-- **Racha y niveles**: cada acierto seguido suma más; se sube de operario de turno a encargado de línea, técnico de procesos, jefe de producción y jefe de planta.
-- **La cuenta siempre a la vista**: disponibilidad, rendimiento, calidad y OEE factor a factor, o la capacidad de cada estación al descubierto.
-- **Tu mejor turno se guarda** en el navegador.
-
-![Una ronda de línea](capturas/ronda.png)
-
-![La cuenta al responder](capturas/cuenta.png)
-
-![El informe de turno](capturas/informe.png)
-
-## Cómo se juega
-
-| | Móvil |
-|---|---|
-| Empezar | Botón «Empezar turno» |
-| Responder | Tocar una de las cuatro opciones |
-| Seguir | Botón «Siguiente» debajo de la cuenta |
-| Otra partida | «Otro turno» al final del informe |
+| Cuellos y capacidad | Cuello, cuello con paradas, capacidad de la línea, qué pasa al añadir una máquina |
+| OEE y sus pérdidas | Calcularlo, estimarlo a ojo, factor más flojo, pérdida mayor en minutos, despejar el dato que falta, duelo de turnos |
+| Plazos y ritmo | Ley de Little y takt time |
+| Decidir en planta | Qué arreglar primero, lo que engaña, y ¿verdad o cuento? |
 
 ## De dónde salen los escenarios
 
-Todos los escenarios son **ficticios**. No describen ninguna empresa, planta ni marca real, y los nombres de las plantas lo dicen: «Farmacéutica ficticia», «Automoción (ficticia)».
+Hay **47 escenarios escritos a mano** y doce tipos que además **se generan** con números nuevos cada vez. El generador descarta los casos dudosos: cuellos casi empatados, rendimientos imposibles u opciones demasiado parecidas.
 
-Los resultados de planta que aparecen en las preguntas de «mejora» y en algún mito salen de [line-sim](https://github.com/javiergonzalezmartinez/line-sim), el simulador de plantas ficticias del mismo autor: sus cinco modelos (farmacéutica, automoción, alimentación, detergentes y bicicletas) y las comprobaciones de `tests/test_plants.py`. Por ejemplo, en el modelo de automoción una segunda prensa, medio cambio de troquel y agrupar la misma pieza recortan cada uno unos 0,9 de los 2,6 días de plazo; en el de bicicletas una persona más por turno recorta 1,0 de 3,3 días y la máquina más cargada está al 23 %. Son cifras del modelo, no de una fábrica real.
+Todos son **ficticios**. No describen ninguna empresa, planta ni marca real.
+
+Los resultados de planta que se citan en varias preguntas de «qué arreglar primero» y en «El desorden ayudaba» salen de [line-sim](https://github.com/javiergonzalezmartinez/line-sim), el simulador de plantas ficticias del mismo autor. Por ejemplo, en el modelo de automoción una segunda prensa, reducir a la mitad el cambio de troquel y agrupar la misma pieza recortan cada uno unos 0,9 de los 2,6 días de plazo. Son cifras del modelo, no de una fábrica real.
 
 ## Lo que no hace
 
-- No es un simulador: no calcula el OEE de tu planta ni estima nada a partir de tus datos.
-- Los escenarios son fijos y escritos a mano; no se generan al azar.
-- El OEE es el simplificado de tres factores (disponibilidad, rendimiento, calidad) sobre el tiempo del turno. No hay calendario de producción planificado, ni paradas menores, ni tiempos ideales por producto.
-- Las preguntas de «mejora» enseñan el resultado del modelo, no un estudio de tu caso.
+- El OEE es el simplificado de tres factores sobre el tiempo del turno. No separa paradas planificadas ni tiempos ideales por producto.
+- La línea dibujada usa los tiempos de cada estación, pero está acelerada y empieza con algo de cola para que el atasco se vea en segundos. Las cuentas salen de las fórmulas, no del dibujo.
+- La mesa de pruebas sirve para entender cómo se mueve el número, no para auditar una planta.
 
 ## Cómo está hecho
 
-JavaScript sin bibliotecas, sin compilar y sin imágenes: el dibujo de la portada es un SVG escrito a mano y las estaciones se pintan con HTML y CSS. Lo único externo son dos tipos de letra de Google Fonts.
+JavaScript sin bibliotecas, sin compilar y sin imágenes: la línea se dibuja en un lienzo y lo demás es SVG y CSS. El progreso se guarda en el navegador y no se envía nada. Los tipos de letra (Barlow y Barlow Condensed, licencia OFL) van en el repositorio.
 
 | Archivo | Qué hace |
 |---|---|
-| `js/datos.js` | Los 25 escenarios con sus números, textos, moralejas y opciones. Lo primero que tocar para añadir contenido |
-| `js/motor.js` | Las cuentas: capacidades, OEE, ley de Little, opciones, puntuación y niveles. No toca la pantalla y se ejecuta en Node |
-| `js/vista.js` | Portada, rondas, cuenta y informe |
-| `css/estilos.css` | Todo el aspecto: tarjetas, línea de producción animada, fichas de datos |
+| `js/datos.js` | Escenarios, personajes, plantas y frases. Lo primero que tocar para añadir contenido |
+| `js/motor.js` | Cuentas, opciones con el porqué de cada error, generador, turnos, puntos y tu OEE. Se ejecuta en Node |
+| `js/carnet.js` | Niveles, medallas, aciertos por tipo y parte del día |
+| `js/escena.js` | La línea animada: una simulación pequeña con llegadas, colas, máquinas y paradas |
+| `js/dibujo.js` | Personajes, aguja, cascada de minutos y barras |
+| `js/sonido.js` | Sonidos hechos con osciladores |
+| `js/vista.js` | Las pantallas |
+| `css/estilos.css` | Todo el aspecto |
+
+Con teclado: `1` a `4` para responder, `P` para la pista, flechas para la aguja e `Intro` para seguir.
 
 ## Pruebas
 
     node --test tests/motor.test.js
 
-Trece pruebas: que cada escenario tenga una sola respuesta correcta y su cuenta, que la respuesta marcada sea la que dice el escenario, que el cuello sea la estación de menos capacidad, que el OEE recalculado por fuera coincida, que Little vaya en los dos sentidos, y que el turno, la racha y los niveles cuadren.
+Dieciséis pruebas sobre los 47 escenarios y miles de preguntas generadas: una sola respuesta correcta, cada error con su explicación, resultados recalculados por fuera, el mismo parte del día para todos, y puntos, medallas y tu OEE.
