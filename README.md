@@ -36,6 +36,8 @@ Hay ocho tipos de pregunta:
 
 ![La cuenta al responder](capturas/cuenta.png)
 
+![El informe de turno](capturas/informe.png)
+
 ## Cómo se juega
 
 | | Móvil |
